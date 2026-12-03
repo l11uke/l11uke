@@ -19,6 +19,7 @@ USER_ID = "4971455"
 USER_SLUG = "lluke"
 SHELF = "currently-reading"
 NUM_BOOKS = 5
+PROFILE_URL = f"https://www.goodreads.com/user/show/{USER_ID}-{USER_SLUG}"
 README = Path(__file__).resolve().parent.parent / "README.md"
 START = "<!-- READING:START -->"
 END = "<!-- READING:END -->"
@@ -85,9 +86,9 @@ def render(books: list[dict]) -> str:
         return "_Between books._"
     rows = []
     for b in books:
-        img = f'<a href="{b["url"]}"><img src="{b["cover"]}" height="60" alt=""></a>' if b["cover"] else ""
+        img = f'<a href="{PROFILE_URL}"><img src="{b["cover"]}" height="60" alt=""></a>' if b["cover"] else ""
         by = f'<br><sub>{html.escape(b["author"])}</sub>' if b["author"] else ""
-        rows.append(f'<tr><td>{img}</td><td><a href="{b["url"]}">{html.escape(b["title"])}</a>{by}</td></tr>')
+        rows.append(f'<tr><td>{img}</td><td><a href="{PROFILE_URL}">{html.escape(b["title"])}</a>{by}</td></tr>')
     return "<table>\n" + "\n".join(rows) + "\n</table>"
 
 
