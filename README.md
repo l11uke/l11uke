@@ -2,6 +2,6 @@
 
 <!-- READING:START -->
 <table>
-<tr><td><a href="https://www.goodreads.com/review/show/9092372626"><img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1738608047l/226128197._SY75_.jpg" height="60" alt=""></a></td><td><a href="https://www.goodreads.com/review/show/9092372626">Nordic Edge: Policy Possibilities for Australia</a><br><sub>Andrew Scott</sub></td></tr>
+<tr><td><a href="https://www.goodreads.com/user/show/4971455-lluke"><img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1738608047l/226128197._SY75_.jpg" height="60" alt=""></a></td><td><a href="https://www.goodreads.com/user/show/4971455-lluke">Nordic Edge: Policy Possibilities for Australia</a><br><sub>Andrew Scott</sub></td></tr>
 </table>
 <!-- READING:END -->
