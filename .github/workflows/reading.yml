@@ -1,4 +1,4 @@
-name: Update currently reading
+name: Update profile sections
 
 on:
   schedule:
@@ -17,6 +17,9 @@ jobs:
       - name: Refresh reading section
         run: python3 scripts/update_reading.py
 
+      - name: Refresh listening section
+        run: python3 scripts/update_listening.py
+
       - name: Commit if changed
         run: |
           if git diff --quiet README.md; then
@@ -25,5 +28,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "chore: update currently reading"
+          git commit -am "chore: update profile sections"
           git push
