@@ -9,5 +9,5 @@
 ### 🎧 Recent listening
 
 <!-- LISTENING:START -->
-_Loading._
+_Nothing played lately. <a href="https://listenbrainz.org/user/l11uke/">ListenBrainz</a>_
 <!-- LISTENING:END -->
