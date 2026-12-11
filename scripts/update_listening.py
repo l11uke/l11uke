@@ -17,7 +17,7 @@ from pathlib import Path
 USER = "l11uke"
 NUM_ARTISTS = 5
 RANGES = ("this_week", "week")  # first range with data wins
-PROFILE_URL = f"https://listenbrainz.org/user/{USER}/"
+PROFILE_URL = "https://www.last.fm/user/_luke_"  # stats come from ListenBrainz, links go to Last.fm
 API = f"https://api.listenbrainz.org/1/stats/user/{USER}"
 README = Path(__file__).resolve().parent.parent / "README.md"
 START = "<!-- LISTENING:START -->"
@@ -59,7 +59,7 @@ def parse(groups_json, artists_json) -> dict:
 
 def render(data: dict) -> str:
     if not data["album"] and not data["artists"]:
-        return f'_Nothing played lately. <a href="{PROFILE_URL}">ListenBrainz</a>_'
+        return f'_Nothing played lately. <a href="{PROFILE_URL}">Last.fm</a>_'
     a = data["album"]
     img = f'<a href="{PROFILE_URL}"><img src="{a["cover"]}" height="60" alt=""></a>' if a and a["cover"] else ""
     lines = []
