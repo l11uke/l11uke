@@ -9,5 +9,5 @@
 ### 🎧 Recent listening
 
 <!-- LISTENING:START -->
-_Nothing played lately. <a href="https://listenbrainz.org/user/l11uke/">ListenBrainz</a>_
+_Nothing played lately. <a href="https://www.last.fm/user/_luke_">Last.fm</a>_
 <!-- LISTENING:END -->
