@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Rewrite the 'listening' section of README.md from the ListenBrainz stats API.
+"""Rewrite the 'listening' section of README.md from raw ListenBrainz listens.
 
-Shows the top album (with cover from the Cover Art Archive) and top artists.
-Uses this week's stats; early in the week, before ListenBrainz has computed any,
-it falls back to last week. No API key needed.
+Pulls the last 7 days of listens (fed by the Last.fm -> ListenBrainz sync),
+counts plays per album and per artist, and shows the top album with its cover
+plus the top artists. Computing the totals here avoids depending on
+ListenBrainz's batch statistics, which can lag by days. No API key needed.
 
 On any failure it leaves README.md untouched and exits 0 with a warning.
 """
@@ -11,14 +12,18 @@ import html
 import json
 import re
 import sys
+import time
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 USER = "l11uke"
+DAYS = 7
 NUM_ARTISTS = 5
-RANGES = ("this_week", "week")  # first range with data wins
-PROFILE_URL = "https://www.last.fm/user/_luke_"  # stats come from ListenBrainz, links go to Last.fm
-API = f"https://api.listenbrainz.org/1/stats/user/{USER}"
+PAGE_SIZE = 1000  # API maximum per request
+MAX_PAGES = 5
+PROFILE_URL = "https://www.last.fm/user/_luke_"  # data from ListenBrainz, links go to Last.fm
+API = f"https://api.listenbrainz.org/1/user/{USER}/listens"
 README = Path(__file__).resolve().parent.parent / "README.md"
 START = "<!-- LISTENING:START -->"
 END = "<!-- LISTENING:END -->"
@@ -29,32 +34,53 @@ def warn(msg: str) -> None:
     sys.exit(0)
 
 
-def call(endpoint: str, rng: str, count: int):
+def get_page(max_ts: int) -> list:
     req = urllib.request.Request(
-        f"{API}/{endpoint}?range={rng}&count={count}", headers={"User-Agent": "l11uke-profile-readme"}
+        f"{API}?count={PAGE_SIZE}&max_ts={max_ts}", headers={"User-Agent": "l11uke-profile-readme"}
     )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        if resp.status == 204:  # stats not calculated yet for this range
-            return None
-        return json.load(resp)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        if resp.status == 204:
+            return []
+        return json.load(resp).get("payload", {}).get("listens", [])
 
 
-def parse(groups_json, artists_json) -> dict:
-    groups = (groups_json or {}).get("payload", {}).get("release_groups", [])
-    artists = (artists_json or {}).get("payload", {}).get("artists", [])
+def fetch_listens(now: int) -> list:
+    """Page backwards from now until listens are older than the cutoff."""
+    cutoff = now - DAYS * 86400
+    listens, max_ts = [], now + 1
+    for _ in range(MAX_PAGES):
+        page = get_page(max_ts)
+        listens.extend(l for l in page if l.get("listened_at", 0) >= cutoff)
+        if len(page) < PAGE_SIZE or page[-1]["listened_at"] < cutoff:
+            break
+        max_ts = page[-1]["listened_at"]
+    return listens
+
+
+def mapping(listen: dict) -> dict:
+    tm = listen.get("track_metadata", {})
+    return tm.get("mbid_mapping") or listen.get("mbid_mapping") or {}
+
+
+def summarise(listens: list) -> dict:
+    artists, albums, covers = Counter(), Counter(), {}
+    for l in listens:
+        tm = l.get("track_metadata", {})
+        artist, release = tm.get("artist_name"), tm.get("release_name")
+        if not artist:
+            continue
+        artists[artist] += 1
+        if release:
+            key = (release, artist)
+            albums[key] += 1
+            m = mapping(l)
+            if key not in covers and m.get("caa_id") and m.get("caa_release_mbid"):
+                covers[key] = f'https://coverartarchive.org/release/{m["caa_release_mbid"]}/{m["caa_id"]}-250.jpg'
     album = None
-    if groups:
-        g = groups[0]
-        cover = ""
-        if g.get("caa_id") and g.get("caa_release_mbid"):
-            cover = f'https://coverartarchive.org/release/{g["caa_release_mbid"]}/{g["caa_id"]}-250.jpg'
-        album = {
-            "name": g["release_group_name"],
-            "artist": g["artist_name"],
-            "plays": int(g["listen_count"]),
-            "cover": cover,
-        }
-    return {"album": album, "artists": [(a["artist_name"], int(a["listen_count"])) for a in artists[:NUM_ARTISTS]]}
+    if albums:
+        (name, artist), plays = albums.most_common(1)[0]
+        album = {"name": name, "artist": artist, "plays": plays, "cover": covers.get((name, artist), "")}
+    return {"album": album, "artists": artists.most_common(NUM_ARTISTS)}
 
 
 def render(data: dict) -> str:
@@ -75,23 +101,13 @@ def render(data: dict) -> str:
     return f'<table>\n<tr><td>{img}</td><td>{"<br>".join(lines)}</td></tr>\n</table>'
 
 
-def fetch_data() -> dict:
-    data = {"album": None, "artists": []}
-    for rng in RANGES:
-        data = parse(call("release-groups", rng, 1), call("artists", rng, NUM_ARTISTS))
-        if data["album"] or data["artists"]:
-            break
-    return data
-
-
 def main() -> None:
     try:
-        if "--fixtures" in sys.argv:  # local testing: --fixtures groups.json artists.json
-            i = sys.argv.index("--fixtures")
-            load = lambda p: json.loads(Path(p).read_text()) if Path(p).stat().st_size else None
-            data = parse(load(sys.argv[i + 1]), load(sys.argv[i + 2]))
+        if "--fixture" in sys.argv:  # local testing: --fixture listens.json (a list of listen objects)
+            listens = json.loads(Path(sys.argv[sys.argv.index("--fixture") + 1]).read_text())
         else:
-            data = fetch_data()
+            listens = fetch_listens(int(time.time()))
+        data = summarise(listens)
     except Exception as exc:
         warn(f"ListenBrainz fetch/parse failed, README left unchanged: {exc}")
 
@@ -103,7 +119,7 @@ def main() -> None:
     updated = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: section, readme, flags=re.S)
     if updated != readme:
         README.write_text(updated, encoding="utf-8")
-        print("Updated listening section")
+        print(f"Updated listening section from {len(listens)} listens")
     else:
         print("No change")
 
