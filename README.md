@@ -10,6 +10,6 @@
 
 <!-- LISTENING:START -->
 <table>
-<tr><td><a href="https://www.last.fm/user/_luke_"><img src="https://coverartarchive.org/release/2201bd87-457b-4956-83f4-63a1c18076fe/20927097243-250.jpg" height="60" alt=""></a></td><td><a href="https://www.last.fm/user/_luke_">Insomniac</a><br><sub>Green Day · 14 plays</sub><br><sub>Top artists: Green Day (19) · Fcukers (19) · Above &amp; Beyond (5) · The Smashing Pumpkins (5) · Saosin (4)</sub></td></tr>
+<tr><td><a href="https://www.last.fm/user/_luke_"><img src="https://coverartarchive.org/release/2201bd87-457b-4956-83f4-63a1c18076fe/20927097243-250.jpg" height="60" alt=""></a></td><td><a href="https://www.last.fm/user/_luke_">Insomniac</a><br><sub>Green Day · 14 plays</sub><br><sub>Top artists: Green Day (19) · Fcukers (19) · Above &amp; Beyond (5) · The Smashing Pumpkins (5) · blink-182 (4)</sub></td></tr>
 </table>
 <!-- LISTENING:END -->
