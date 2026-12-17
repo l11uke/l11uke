@@ -10,6 +10,6 @@
 
 <!-- LISTENING:START -->
 <table>
-<tr><td><a href="https://www.last.fm/user/_luke_"><img src="https://coverartarchive.org/release/3ccba44a-eaf6-4112-af0e-8e1a80694c7e/45887098666-250.jpg" height="60" alt=""></a></td><td><a href="https://www.last.fm/user/_luke_">How To Perform Magic</a><br><sub>SOFY · 5 plays</sub><br><sub>Top artists: Fcukers (8) · swim school (6) · SOFY (5) · Fright Years (5) · Above &amp; Beyond (4)</sub></td></tr>
+<tr><td><a href="https://www.last.fm/user/_luke_"><img src="https://coverartarchive.org/release/3ccba44a-eaf6-4112-af0e-8e1a80694c7e/45887098666-250.jpg" height="60" alt=""></a></td><td><a href="https://www.last.fm/user/_luke_">How To Perform Magic</a><br><sub>SOFY · 5 plays</sub><br><sub>Top artists: swim school (6) · SOFY (5) · Fright Years (5) · Fcukers (5) · Above &amp; Beyond (4)</sub></td></tr>
 </table>
 <!-- LISTENING:END -->
