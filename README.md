@@ -10,6 +10,6 @@
 
 <!-- LISTENING:START -->
 <table>
-<tr><td><a href="https://www.last.fm/user/_luke__"><img src="https://coverartarchive.org/release/4cd203d6-a210-319f-ba60-cbfc3abc8d4b/8086156477-250.jpg" height="60" alt=""></a></td><td><a href="https://www.last.fm/user/_luke__">Tarantism (2015 Remaster)</a><br><sub>Tito &amp; Tarantula · 4 plays</sub><br><sub>Top artists: U2 (5) · Dire Straits (4) · Britney Spears (4) · Tito &amp; Tarantula (4) · Steve Winwood (3)</sub></td></tr>
+<tr><td><a href="https://www.last.fm/user/_luke__"><img src="https://coverartarchive.org/release/55951087-0486-4b0a-bc38-383d7f1076cf/21149511370-250.jpg" height="60" alt=""></a></td><td><a href="https://www.last.fm/user/_luke__">Significant Other</a><br><sub>Limp Bizkit · 9 plays</sub><br><sub>Top artists: Limp Bizkit (9) · Armin van Buuren (5) · U2 (5) · Dire Straits (4) · Britney Spears (4)</sub></td></tr>
 </table>
 <!-- LISTENING:END -->
