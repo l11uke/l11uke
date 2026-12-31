@@ -1,15 +1,13 @@
 ### 📖 Currently reading
 
 <!-- READING:START -->
-<table>
-<tr><td><a href="https://www.goodreads.com/user/show/4971455-lluke"><img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1739390513l/227945863._SY75_.jpg" height="60" alt=""></a></td><td><a href="https://www.goodreads.com/user/show/4971455-lluke">Night Watch</a><br><sub>Terry Pratchett</sub></td></tr>
-</table>
+_Between books._
 <!-- READING:END -->
 
 ### 🎧 Recent listening
 
 <!-- LISTENING:START -->
 <table>
-<tr><td><a href="https://www.last.fm/user/_luke__"><img src="https://coverartarchive.org/release/40050aa4-b05f-4630-9ff1-44c35986b2f0/5719472157-250.jpg" height="60" alt=""></a></td><td><a href="https://www.last.fm/user/_luke__">Turn the Radio Off</a><br><sub>Reel Big Fish · 13 plays</sub><br><sub>Top artists: Reel Big Fish (13) · Mariah Carey (13) · Frank Sinatra (13) · Michael Bublé (11) · Bing Crosby (10)</sub></td></tr>
+<tr><td><a href="https://www.last.fm/user/_luke__"><img src="https://coverartarchive.org/release/c6e80209-545e-429a-b668-e04ccd8f3422/37409723360-250.jpg" height="60" alt=""></a></td><td><a href="https://www.last.fm/user/_luke__">A Jolly Christmas from Frank Sinatra</a><br><sub>Frank Sinatra · 10 plays</sub><br><sub>Top artists: Frank Sinatra (13) · Mariah Carey (12) · Bing Crosby (10) · Michael Bublé (9) · The Beatles (8)</sub></td></tr>
 </table>
 <!-- LISTENING:END -->
