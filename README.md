@@ -10,6 +10,6 @@
 
 <!-- LISTENING:START -->
 <table>
-<tr><td><a href="https://www.last.fm/user/_luke__"><img src="https://coverartarchive.org/release/5a177f48-427c-48ad-a7db-ed92140f9066/30793713252-250.jpg" height="60" alt=""></a></td><td><a href="https://www.last.fm/user/_luke__">When Christmas Comes Around...</a><br><sub>Kelly Clarkson · 6 plays</sub><br><sub>Top artists: Kelly Clarkson (7) · Frank Sinatra (6) · The Police (5) · Mariah Carey (5) · The Beatles (4)</sub></td></tr>
+<tr><td></td><td><a href="https://www.last.fm/user/_luke__">Group Therapy 708 (DJ Mix)</a><br><sub>Above &amp; Beyond · 5 plays</sub><br><sub>Top artists: Above &amp; Beyond (5) · The Police (5) · Van Halen (4) · The Beatles (4) · Led Zeppelin (4)</sub></td></tr>
 </table>
 <!-- LISTENING:END -->
